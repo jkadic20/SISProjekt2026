@@ -52,6 +52,16 @@ def get_users():
     # Definirati logiku za dohvaćanje korisnika ovdje
     pass
 
+@api.route('/admin/users/<int:user_id>', methods=['GET'])
+def get_user(user_id):
+    # Definirati logiku za dohvaćanje jednog korisnika ovdje
+    pass
+
+@api.route('/admin/users/<int:user_id>', methods=['DELETE'])
+def delete_user(user_id):
+    # Definirati logiku za brisanje korisnika ovdje
+    pass
+
 app.register_blueprint(api)
 
 if __name__ == '__main__':

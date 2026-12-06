@@ -5,7 +5,7 @@ Hands-On API Security Testing
 Potrebno je kreirati venv s naredbom
 
 Windows
-`python -m venv .venv`
+`py -3.13 -m venv .venv`
 
 Linux/macOS
 `python3.10 -m venv .venv`
