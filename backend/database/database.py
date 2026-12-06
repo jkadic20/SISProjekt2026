@@ -22,3 +22,19 @@ def init_db():
         connection.commit()
     finally:
         connection.close()
+
+def get_db():
+    # Jedna veza s bazom po HTTP zahtjevu.
+    from flask import g
+
+    if "db" not in g:
+        g.db = get_connection()
+    return g.db
+
+
+def close_db(error=None):
+    from flask import g
+
+    connection = g.pop("db", None)
+    if connection is not None:
+        connection.close()
