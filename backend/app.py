@@ -1,4 +1,5 @@
 from flask import Flask, jsonify, request, Blueprint
+from database.database import init_db
 
 app = Flask(__name__)
 api = Blueprint('api', __name__, url_prefix='/api')
@@ -51,5 +52,8 @@ def get_users():
     # Definirati logiku za dohvaćanje korisnika ovdje
     pass
 
+app.register_blueprint(api)
+
 if __name__ == '__main__':
+    init_db()
     app.run("0.0.0.0", port=5000)

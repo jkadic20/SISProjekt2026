@@ -29,3 +29,9 @@ Windows
 
 Linux/macOS
 `python -m pip install -r requirements.txt`
+
+# Seedanje baze
+`python backend/database/seed.py`
+
+# Pokretanje backend-a
+`python backend/app.py`

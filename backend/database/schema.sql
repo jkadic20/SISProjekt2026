@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     role TEXT NOT NULL DEFAULT 'user'
-        CHECK (role IN ('user', 'admin'))
+        CHECK (role IN ('user', 'admin', 'vip_user'))
 );
 
 CREATE TABLE IF NOT EXISTS notes (
