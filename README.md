@@ -8,7 +8,7 @@ Windows
 `py -3.13 -m venv .venv`
 
 Linux/macOS
-`python3.10 -m venv .venv`
+`python3.11 -m venv .venv`
 
 # Pokretanje okruženja
 Za PowerShell
