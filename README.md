@@ -8,7 +8,7 @@ Windows
 `py -3.13 -m venv .venv`
 
 Linux/macOS
-`python3.11 -m venv .venv`
+`python3.12 -m venv .venv`
 
 # Pokretanje okruženja
 Za PowerShell
@@ -56,6 +56,13 @@ username, password, role
 user1, User1Test123!, user
 user2, User2Test123!, vip_user
 admin, AdminTest123!, admin
+
+# Pokretanje regresijskih testova
+Aktiviraj virtualno okruženje prema gornjim uputama i pokreni naredbu iz korijena projekta.
+
+`
+python tests/run_regression.py
+`
 
 # API
 Metoda | endpoint | JSON body
