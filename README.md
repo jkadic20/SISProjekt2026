@@ -72,7 +72,7 @@ POST | `/api/login` | username, password
 GET | `/api/notes` | -
 GET | `/api/notes/{id}` | -
 POST | `/api/notes` | title, content
-PUT | `/api/notes` | title, content
+PUT | `/api/notes/{id}` | title, content
 PATCH | `/api/notes/{id}` | title i/ili content 
 DELETE | `/api/notes/{id}` | -
 GET | `/api/admin/users` | -
