@@ -6,7 +6,7 @@ Od 98 automatiziranih scenarija 97 je zadovoljilo očekivanja. U jednom je sluč
 
 ## Dokazi i opseg
 
-Polazište je [sažetak izvođenja u Ubuntuu](sigurnosni_izvjestaji/linux_20261212_172009_274553/SAZETAK.md) s deset povezanih izvještaja, pohranjen u [commitu b10f2c1](https://github.com/jkadic20/SISProjekt2026/commit/b10f2c18d0d03c75e63286f1fe7ef55e34216ea4). Način pokretanja opisan je u [uputama za testiranje](sigurnosni_testovi.md).
+Polazište je [sažetak izvođenja u Ubuntuu](../sigurnosni_izvjestaji/linux_20261212_172009_274553/SAZETAK.md) s deset povezanih izvještaja, pohranjen u [commitu b10f2c1](https://github.com/jkadic20/SISProjekt2026/commit/b10f2c18d0d03c75e63286f1fe7ef55e34216ea4). Način pokretanja opisan je u [uputama za testiranje](sigurnosni_testovi.md).
 
 | Okruženje | Python | PASS | FAIL | ERROR | NOT TESTED | N/A |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -19,7 +19,7 @@ Broj prolazaka ovisi o broju scenarija po kategoriji. Primjerice, 72 slučaja pr
 
 ## API4-03 – ograničenje veličine zahtjeva
 
-[Postavka u aplikaciji](../backend/app.py#L14) određuje granicu od 64 KiB za tijelo zahtjeva. [Test](../tests/security/api4_resources.py) mjeri veličinu cijelog JSON-a u bajtovima nakon UTF-8 kodiranja. Uz HTTP odgovor provjerava i broj zapisa u zasebnoj, početno praznoj tablici bilješki za svaki slučaj.
+[Postavka u aplikaciji](../../backend/app.py#L14) određuje granicu od 64 KiB za tijelo zahtjeva. [Test](../../tests/security/api4_resources.py) mjeri veličinu cijelog JSON-a u bajtovima nakon UTF-8 kodiranja. Uz HTTP odgovor provjerava i broj zapisa u zasebnoj, početno praznoj tablici bilješki za svaki slučaj.
 
 | Scenarij | Očekivanje | Opažanje u oba okruženja | Status |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Broj prolazaka ovisi o broju scenarija po kategoriji. Primjerice, 72 slučaja pr
 | API4-02 · na granici | HTTP 201, jedan zapis | HTTP 201, jedan zapis | PASS |
 | API4-03 · iznad granice | HTTP 413, bez upisa | HTTP 201, jedan zapis | FAIL |
 
-**Značenje nalaza.** [Izvještaj API4](sigurnosni_izvjestaji/linux_20261212_172009_274553/API4_RESOURCES_20261212_172015_909423_+0000.md) pokazuje da je prekoračenje dovelo do trajnog upisa unutar testne baze. Prihvaćanje većih zahtjeva može povećati potrošnju resursa. Izvedenim provjerama nije utvrđen prekid dostupnosti ni njegova vjerojatnost.
+**Značenje nalaza.** [Izvještaj API4](../sigurnosni_izvjestaji/linux_20261212_172009_274553/API4_RESOURCES_20261212_172015_909423_+0000.md) pokazuje da je prekoračenje dovelo do trajnog upisa unutar testne baze. Prihvaćanje većih zahtjeva može povećati potrošnju resursa. Izvedenim provjerama nije utvrđen prekid dostupnosti ni njegova vjerojatnost.
 
 **Moguće objašnjenje.** [Dokumentacija Werkzeuga](https://werkzeug.palletsprojects.com/en/stable/wrappers/#werkzeug.wrappers.Request.stream) navodi promjenu načina provjere ograničenja pri čitanju zahtjeva od verzije 2.3. Oba izvođenja koristila su 2.2.3. Razlika u ponašanju verzija vrijedi provjere, no uzrok nije izoliran kontroliranom usporedbom.
 
@@ -40,16 +40,16 @@ Izvorni automatizirani izvještaj sadrži sedam stavki **NOT TESTED**. Naknadne 
 | Oznaka | Što već znamo | Što je potrebno za ocjenu |
 | --- | --- | --- |
 | API8-05 | Tri lokalne podprovjere odabira ključa prošle su. Novi proces u Ubuntu VM-u učitao je neprazan `JWT_SECRET`. | Potvrditi izvor ključa za pokrenuti servis i način upravljanja njime bez prikaza vrijednosti. |
-| API2-08 | [Prijava](../backend/app.py#L25) provjerava vjerodajnice. U kodu nema brojača pokušaja ni vremenskog ograničenja njihove učestalosti. | Utvrditi postoji li vanjska kontrola i kako glasi pravilo ograničenja za laboratorij. |
-| API2-09 | [Odjava](../frontend/index.py#L169) čisti sesiju sučelja. [Backend](../backend/auth.py#L17) provjerava valjanost JWT-a i postojanje računa. Odjava ne pokreće opoziv na poslužitelju. | Odrediti mora li odjava odmah opozvati JWT ili je prihvatljiv redovan istek nakon jednog sata. |
-| API4-05 | [Popis bilješki](../backend/app.py#L72) i [popis korisnika](../backend/app.py#L165) koriste `fetchall()` bez straničenja. U [stvaranju bilješki](../backend/app.py#L90) nema kvote po korisniku. | Odrediti najveću dopuštenu količinu spremljenih podataka i broj stavki po stranici. Mjerenje malih popisa ne određuje prihvatljiv prag. |
-| API6-02 | [Sučelje](../frontend/index.py#L153) traži potvrdu za jednu radnju. [Backend](../backend/app.py#L187) provjerava ulogu i zabranjuje brisanje vlastitog računa. Za ponavljanje nema posebne provjere u kodu. | Dogovoriti smatra li se niz brisanja osjetljivim procesom i koje bi dodatno odobrenje ili ograničenje bilo obvezno. |
+| API2-08 | [Prijava](../../backend/app.py#L25) provjerava vjerodajnice. U kodu nema brojača pokušaja ni vremenskog ograničenja njihove učestalosti. | Utvrditi postoji li vanjska kontrola i kako glasi pravilo ograničenja za laboratorij. |
+| API2-09 | [Odjava](../../frontend/index.py#L169) čisti sesiju sučelja. [Backend](../../backend/auth.py#L17) provjerava valjanost JWT-a i postojanje računa. Odjava ne pokreće opoziv na poslužitelju. | Odrediti mora li odjava odmah opozvati JWT ili je prihvatljiv redovan istek nakon jednog sata. |
+| API4-05 | [Popis bilješki](../../backend/app.py#L72) i [popis korisnika](../../backend/app.py#L165) koriste `fetchall()` bez straničenja. U [stvaranju bilješki](../../backend/app.py#L90) nema kvote po korisniku. | Odrediti najveću dopuštenu količinu spremljenih podataka i broj stavki po stranici. Mjerenje malih popisa ne određuje prihvatljiv prag. |
+| API6-02 | [Sučelje](../../frontend/index.py#L153) traži potvrdu za jednu radnju. [Backend](../../backend/app.py#L187) provjerava ulogu i zabranjuje brisanje vlastitog računa. Za ponavljanje nema posebne provjere u kodu. | Dogovoriti smatra li se niz brisanja osjetljivim procesom i koje bi dodatno odobrenje ili ograničenje bilo obvezno. |
 
 Pregled koda pokazuje koje kontrole aplikacija provodi. Za API2-08, API2-09, API4-05 i API6-02 dokumentacija ne propisuje mjerljive kriterije za ocjenu svih traženih svojstava. Nalaze treba zadržati kao otvorena pitanja pri definiranju zahtjeva. Ponovno pokretanje istog skupa testova ne bi razriješilo ta pitanja.
 
 ### API8-05 – dopunska provjera odabira JWT ključa
 
-Na Windowsu je 12. prosinca 2026. izolirano provjerena [inicijalizacija aplikacije](../backend/app.py#L11). Učitavanje stvarne datoteke `.env` privremeno je isključeno u testnom procesu. Za treći slučaj korištena je nasumično generirana testna vrijednost. Aplikacija nije pokretala mrežni poslužitelj.
+Na Windowsu je 12. prosinca 2026. izolirano provjerena [inicijalizacija aplikacije](../../backend/app.py#L11). Učitavanje stvarne datoteke `.env` privremeno je isključeno u testnom procesu. Za treći slučaj korištena je nasumično generirana testna vrijednost. Aplikacija nije pokretala mrežni poslužitelj.
 
 | Ulaz pri inicijalizaciji | Opažanje | Status podprovjere |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ Ove se podprovjere ne pribrajaju izvornim automatiziranim rezultatima. Provjere 
 
 **Backend – PASS za dostupnost unutar laboratorija.** Na snimci naredbe `ss -ltn` vidi se `0.0.0.0:5000`. Proces sluša na svim lokalnim IPv4 adresama VM-a. S Windows računala je `GET http://192.168.56.101:5000/` vratio HTTP 200 s očekivanom porukom `SISProjekt pokrenut`. Time je potvrđen pristup SISNotesu preko privatne mreže. Samo vezanje za sve IPv4 adrese ne dokazuje dostupnost s interneta.
 
-**Frontend – PASS za dostupnost unutar laboratorija.** [Postavke Streamlita](../.streamlit/config.toml) predviđaju `0.0.0.0:8501`. Nakon pokretanja sučelja zahtjev `GET http://192.168.56.101:8501/` s Windows računala vratio je HTTP 200 i HTML stranicu s oznakom Streamlit. Istodobno je ponovljena provjera backenda vratila HTTP 200 s očekivanom porukom.
+**Frontend – PASS za dostupnost unutar laboratorija.** [Postavke Streamlita](../../.streamlit/config.toml) predviđaju `0.0.0.0:8501`. Nakon pokretanja sučelja zahtjev `GET http://192.168.56.101:8501/` s Windows računala vratio je HTTP 200 i HTML stranicu s oznakom Streamlit. Istodobno je ponovljena provjera backenda vratila HTTP 200 s očekivanom porukom.
 
 **Prijenos podataka.** Oba zahtjeva prošla su preko HTTP-a bez TLS-a i bez slanja korisničkih podataka. Host-only mreža ograničava doseg prometa, ali ga sama ne šifrira. Ocjena se odnosi na dostupnost u izoliranom laboratoriju. Prijava kroz preglednik i rad s bilješkama preko mreže nisu obuhvaćeni ovom provjerom.
 

@@ -4,6 +4,8 @@
 
 Pregledana revizija `570ca96` · 12. prosinca 2026. · [Službeni popis OWASP-a](https://api-security.owasp.org/editions/2023/en/0x11-t10/)
 
+Ovaj dokument prikazuje početnu procjenu prije izvođenja testova. Za rezultate i naknadne provjere pogledajte [analizu rezultata](analiza_rezultata.md).
+
 ## Sažetak
 
 Sedam kategorija izravno se primjenjuje na Flask API. API6 ovisi o pravilima za administratorsko brisanje računa. API7 i API10 nemaju odgovarajući tok podataka u ovoj verziji backenda.
@@ -25,9 +27,9 @@ Pregled obuhvaća sve datoteke pod Gitom. Zaključci se temelje na kodu, konfigu
 
 ## Arhitektura i pravila pristupa
 
-Streamlit u [frontend/index.py](../frontend/index.py) šalje HTTP zahtjeve na adresu iz `API_BASE_URL` (zadano `http://127.0.0.1:5000/api`). JWT čuva u sesiji i šalje ga u zaglavlju `Authorization`. [Flask](../backend/app.py) obrađuje JSON, a [auth.py](../backend/auth.py) za zaštićene rute iz SQLitea učitava trenutačnog korisnika i ulogu. [database.py](../backend/database/database.py) uključuje strane ključeve na svakoj vezi. [schema.sql](../backend/database/schema.sql) povezuje bilješku s jednim vlasnikom.
+Streamlit u [frontend/index.py](../../frontend/index.py) šalje HTTP zahtjeve na adresu iz `API_BASE_URL` (zadano `http://127.0.0.1:5000/api`). JWT čuva u sesiji i šalje ga u zaglavlju `Authorization`. [Flask](../../backend/app.py) obrađuje JSON, a [auth.py](../../backend/auth.py) za zaštićene rute iz SQLitea učitava trenutačnog korisnika i ulogu. [database.py](../../backend/database/database.py) uključuje strane ključeve na svakoj vezi. [schema.sql](../../backend/database/schema.sql) povezuje bilješku s jednim vlasnikom.
 
-[README](../README.md) i dekoratori u `backend/app.py` opisuju istih **11 izričito definiranih operacija na šest putanja**. Oznaka `{id}` predstavlja cijeli broj. U broj nisu uključene automatske metode okvira ni posluživanje statičkih datoteka.
+[README](../../README.md) i dekoratori u `backend/app.py` opisuju istih **11 izričito definiranih operacija na šest putanja**. Oznaka `{id}` predstavlja cijeli broj. U broj nisu uključene automatske metode okvira ni posluživanje statičkih datoteka.
 
 | Putanja | Metode | Pravilo | Redci u `backend/app.py` |
 | --- | --- | --- | --- |
@@ -38,7 +40,7 @@ Streamlit u [frontend/index.py](../frontend/index.py) šalje HTTP zahtjeve na ad
 | `/api/admin/users` | GET | Samo administrator | 165–172 |
 | `/api/admin/users/{id}` | GET, DELETE | Samo administrator, bez brisanja vlastitog računa | 175–198 |
 
-[Postojeća regresija](../tests/run_regression.py) koristi Flaskov testni klijent, privremenu bazu i zaseban ključ. P0 i S1–S9 obuhvaćaju uloge `user` i `admin`. [Seed podaci](../backend/database/seed.py) uključuju i `vip_user`, koji prema README-u ima iste ovlasti kao `user`. Regresija ne provjerava mrežnu konfiguraciju VM-a. Njezini izvještaji u `docs/regresijski_izvjestaji/` ostaju zasebni.
+[Postojeća regresija](../../tests/run_regression.py) koristi Flaskov testni klijent, privremenu bazu i zaseban ključ. P0 i S1–S9 obuhvaćaju uloge `user` i `admin`. [Seed podaci](../../backend/database/seed.py) uključuju i `vip_user`, koji prema README-u ima iste ovlasti kao `user`. Regresija ne provjerava mrežnu konfiguraciju VM-a. Njezini izvještaji u `docs/regresijski_izvjestaji/` ostaju zasebni.
 
 ## API1 – [Broken Object Level Authorization](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/)
 
@@ -106,7 +108,7 @@ Streamlit u [frontend/index.py](../frontend/index.py) šalje HTTP zahtjeve na ad
 
 **Primjenjivo.** Mrežne postavke, tajne i način pokretanja određuju tko može pristupiti laboratorijskim podacima.
 
-- **Kod i rute.** Sve rute, uključujući `GET /` i prijavu. `backend/app.py` (11–22, 201–205), [Streamlit konfiguracija](../.streamlit/config.toml), `frontend/index.py` (7–30), `backend/database/seed.py`, `.gitignore`, [requirements.txt](../requirements.txt) i `README.md`.
+- **Kod i rute.** Sve rute, uključujući `GET /` i prijavu. `backend/app.py` (11–22, 201–205), [Streamlit konfiguracija](../../.streamlit/config.toml), `frontend/index.py` (7–30), `backend/database/seed.py`, `.gitignore`, [requirements.txt](../../requirements.txt) i `README.md`.
 - **Postojeće kontrole i rizik.** Flask zadano sluša na `127.0.0.1:5000`, a Streamlit je konfiguriran na `0.0.0.0:8501`. Dostupnost izvan VM-a ovisi o mreži i vatrozidu. Zadana adresa API-ja koristi HTTP. Testni računi dokumentirani su u projektu. Bez `JWT_SECRET` proces generira vlastiti ključ pa restart poništava tokene. `.env` i lokalna baza isključeni su iz Gita.
 - **Predložena provjera.** Usporediti efektivne postavke s planiranom izolacijom VM-a, uključujući adrese slušanja, zaštitu prijenosa izvan lokalnog računala, isključen način otklanjanja pogrešaka i podrijetlo ključa bez ispisa vrijednosti. Provjeriti da odgovori za nepoznatu putanju (404) i nedopuštenu metodu (405) ne otkrivaju stog poziva ili tajne. Usporediti instalirane ovisnosti s popisom projekta. Sam broj verzije nije dokaz ranjivosti.
 
