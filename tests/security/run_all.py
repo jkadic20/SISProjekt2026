@@ -11,9 +11,16 @@ from lab import ROOT, revision, versions
 
 
 SCRIPTS = [
-    ["api1_bola.py"], ["api2_auth.py"], ["api3_properties.py"],
-    ["api4_resources.py"], ["api5_roles.py"], ["api6_flow.py"],
-    ["scope.py", "7"], ["api8_config.py"], ["api9_inventory.py"], ["scope.py", "10"],
+    "api1_bola.py",
+    "api2_auth.py",
+    "api3_properties.py",
+    "api4_resources.py",
+    "api5_roles.py",
+    "api6_flow.py",
+    "api7_ssrf.py",
+    "api8_config.py",
+    "api9_inventory.py",
+    "api10_unsafe_consumption.py",
 ]
 STATUSES = ("PASS", "FAIL", "ERROR", "N/A", "NOT TESTED")
 
@@ -45,11 +52,11 @@ def main():
         "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     totals = Counter()
-    for number, args in enumerate(SCRIPTS, 1):
+    for number, script in enumerate(SCRIPTS, 1):
         print(f"API{number}", flush=True)
         # Svaka skripta ima vlastiti proces. FAIL ne prekida ostale kategorije.
         process = subprocess.run(
-            [sys.executable, "-B", *args], cwd=Path(__file__).resolve().parent,
+            [sys.executable, "-B", script], cwd=Path(__file__).resolve().parent,
             env=dict(os.environ, SISNOTES_RUN_ID=run_id),
         )
         reports = list(folder.glob(f"API{number}_*.md"))

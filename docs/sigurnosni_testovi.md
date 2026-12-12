@@ -33,9 +33,9 @@ Svaki redak predstavlja jedan scenarij, koji može uključivati više provjera. 
 
 ## Pojedinačne provjere
 
-Za pojedinačno pokretanje iza `python -B tests/security/` upisati naziv skripte iz tablice. Primjer je `python -B tests/security/scope.py 7`. Pojedinačni izvještaj tada nastaje izravno u `docs/sigurnosni_izvjestaji/`.
+Svaka kategorija ima vlastitu skriptu i pokreće se bez dodatnih argumenata. Primjer je `python -B tests/security/api7_ssrf.py`. Pojedinačni izvještaj tada nastaje izravno u `docs/sigurnosni_izvjestaji/`.
 
-| OWASP | Skripta i argument | Što se provjerava |
+| OWASP | Skripta | Što se provjerava |
 | --- | --- | --- |
 | API1 | `api1_bola.py` | [Vlasništvo bilješki](API1_BOLA.md) za četiri računa, HTTP odgovori i stanje podataka. |
 | API2 | `api2_auth.py` | Prijava, identitet, trajanje i istek JWT-a, uklonjeni račun i simulirana odjava iz Streamlita. |
@@ -43,12 +43,12 @@ Za pojedinačno pokretanje iza `python -B tests/security/` upisati naziv skripte
 | API4 | `api4_resources.py` | Tri pojedinačne provjere granice veličine JSON-a te mjerenje dvaju malih popisa bez testa opterećenja. |
 | API5 | `api5_roles.py` | Administratorske funkcije bez prijave i za sve tri uloge, uključujući zabranu brisanja vlastitog računa. |
 | API6 | `api6_flow.py` | Posljedice jednog dopuštenog brisanja u privremenoj bazi. Pravilo učestalosti brisanja ostaje otvoreno. |
-| API7 | `scope.py 7` | Vrijedi li raniji pregled toka podataka o dohvaćanju udaljenog sadržaja? |
+| API7 | `api7_ssrf.py` | Vrijedi li raniji pregled toka podataka o dohvaćanju udaljenog sadržaja? |
 | API8 | `api8_config.py` | Postavka DEBUG u lokalnoj aplikaciji i sadržaj odgovora 404 i 405. |
 | API9 | `api9_inventory.py` | Usporedba metoda i putanja u README-u i Flasku bez automatskih HEAD, OPTIONS i statičke rute. |
-| API10 | `scope.py 10` | Vrijedi li raniji pregled integracija Flask backenda s drugim API-jima? |
+| API10 | `api10_unsafe_consumption.py` | Vrijedi li raniji pregled integracija Flask backenda s drugim API-jima? |
 
-Za API7 i API10 osnova je [ručna analiza koda](owasp_api_top_10_2023.md). Skripta uspoređuje skup i SHA-256 sažetke pregledanih Python datoteka backenda uz ujednačene prijelome redaka. Ako se kod promijeni, oznaka prelazi iz N/A u NOT TESTED do novog pregleda. Ova provjera ne otkriva samostalno nove tokove podataka.
+Za API7 i API10 osnova je [ručna analiza koda](owasp_api_top_10_2023.md). Obje skripte koriste zajedničku funkciju u [lab.py](../tests/security/lab.py) koja uspoređuje skup i SHA-256 sažetke pregledanih Python datoteka backenda uz ujednačene prijelome redaka. Ako se kod promijeni, oznaka prelazi iz N/A u NOT TESTED do novog pregleda. Ova provjera ne otkriva samostalno nove tokove podataka.
 
 ## Prijenos u laboratorij
 

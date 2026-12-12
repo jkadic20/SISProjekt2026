@@ -3,6 +3,7 @@
 from collections import Counter
 from contextlib import closing
 from datetime import datetime
+from hashlib import sha256
 from importlib.metadata import PackageNotFoundError, version
 import os
 from pathlib import Path
@@ -21,6 +22,32 @@ REPORTS = ROOT / "docs" / "sigurnosni_izvjestaji"
 run_id = os.getenv("SISNOTES_RUN_ID", "")
 if run_id and run_id.replace("_", "").isalnum():
     REPORTS = REPORTS / run_id
+
+
+# API7 i API10 dijele pregled iz docs/owasp_api_top_10_2023.md.
+# Sažetke ažurirati tek nakon ponovnog ručnog pregleda obiju kategorija.
+REVIEWED_BACKEND = {
+    "app.py": "2ef38bbeeb8bacaf0d858d973e77a5a4eb0b48cd35c56526225e82bcf8a8ad8a",
+    "auth.py": "cc937f3501f8982d4e45b599b6f06a22da9c270c988ab62dec96307e027aef5b",
+    "database/database.py": "93588588038ecb5ac60ae6358aa6d6cd6a6325c2805cb52df7e6360fc98546db",
+    "database/seed.py": "094626696db76310808f0b8c0f7a6cc217cd944f7b122da9d24093e80e1d576d",
+}
+
+
+def check_applicability(name, title, reason):
+    """Zadrži N/A samo dok se pregledani Python kod backenda ne promijeni."""
+    category = name.split("_", 1)[0]
+    label = f"{category} · Primjenjivost na Flask backend"
+    heading = f"{category}:2023 {title}"
+    backend = ROOT / "backend"
+    # Čitanje teksta ujednačava prijelome redaka na Windowsu i Linuxu.
+    current = {
+        path.relative_to(backend).as_posix(): sha256(path.read_text(encoding="utf-8").encode()).hexdigest()
+        for path in backend.rglob("*.py")
+    }
+    if current != REVIEWED_BACKEND:
+        return run(None, name, heading, pending=[(label, "Kod se razlikuje. Ponoviti pregled toka podataka.")])
+    return run(None, name, heading, excluded=[(label, reason + " Pregledane Python datoteke su nepromijenjene.")])
 
 
 class LocalTest(unittest.TestCase):
