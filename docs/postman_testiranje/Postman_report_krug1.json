@@ -1,0 +1,1857 @@
+{
+	"id": "a880a652-e73b-4552-b208-d3bf447aa16c",
+	"name": "SISNotes - API i sigurnosni testovi",
+	"timestamp": "2026-12-12T17:20:35.303Z",
+	"collection_id": "60847403-0eb7db3a-70ab-4476-9fcd-54a450dea266",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 79,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-12T17:20:32.124Z",
+	"totalFail": 6,
+	"results": [
+		{
+			"id": "c18e8aaa-3422-4029-9d3d-e8231f1c6a40",
+			"name": "Login user1 (user)",
+			"url": "http://192.168.56.101:5000/api/login",
+			"time": 73,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Vraćen je token": true,
+				"Odgovor ne sadrži lozinku ni hash": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Vraćen je token": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor ne sadrži lozinku ni hash": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				73
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Vraćen je token": true,
+					"Odgovor ne sadrži lozinku ni hash": true
+				}
+			]
+		},
+		{
+			"id": "b64c31da-e438-466f-a9a6-32921cbd2a32",
+			"name": "Login user2 (vip_user)",
+			"url": "http://192.168.56.101:5000/api/login",
+			"time": 72,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Vraćen je token": true,
+				"Odgovor ne sadrži lozinku ni hash": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Vraćen je token": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor ne sadrži lozinku ni hash": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				72
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Vraćen je token": true,
+					"Odgovor ne sadrži lozinku ni hash": true
+				}
+			]
+		},
+		{
+			"id": "17a913b8-5cae-4517-9bdd-1765d6922528",
+			"name": "Login admin",
+			"url": "http://192.168.56.101:5000/api/login",
+			"time": 71,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Vraćen je token": true,
+				"Odgovor ne sadrži lozinku ni hash": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Vraćen je token": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor ne sadrži lozinku ni hash": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				71
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Vraćen je token": true,
+					"Odgovor ne sadrži lozinku ni hash": true
+				}
+			]
+		},
+		{
+			"id": "81fc6c1e-7f0a-4fbc-9bae-bd5f1b03fb29",
+			"name": "GET / - dostupnost",
+			"url": "http://192.168.56.101:5000/",
+			"time": 5,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Poruka: SISProjekt pokrenut": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Poruka: SISProjekt pokrenut": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Poruka: SISProjekt pokrenut": true
+				}
+			]
+		},
+		{
+			"id": "05a8d829-c371-4db5-8a6c-87e1d2cfa393",
+			"name": "POST /notes - nova bilješka",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 21,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {
+				"Status je 201": true,
+				"Bilješka ima id, naslov i sadržaj": true,
+				"Vlasnik je user1": true
+			},
+			"testPassFailCounts": {
+				"Status je 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Bilješka ima id, naslov i sadržaj": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Vlasnik je user1": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Status je 201": true,
+					"Bilješka ima id, naslov i sadržaj": true,
+					"Vlasnik je user1": true
+				}
+			]
+		},
+		{
+			"id": "04967a2c-3800-4b7b-afc5-bbf003fcdc1b",
+			"name": "GET /notes - popis vlastitih bilješki",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 6,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Sve bilješke pripadaju user1": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Sve bilješke pripadaju user1": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Sve bilješke pripadaju user1": true
+				}
+			]
+		},
+		{
+			"id": "3f1f3855-466e-48fa-8999-a6dfadc46b98",
+			"name": "GET /notes/{id} - jedna bilješka",
+			"url": "http://192.168.56.101:5000/api/notes/5",
+			"time": 7,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Bilješka ima id, naslov i sadržaj": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Bilješka ima id, naslov i sadržaj": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Bilješka ima id, naslov i sadržaj": true
+				}
+			]
+		},
+		{
+			"id": "6ce65d96-760a-4611-8eeb-0b4e38cbb0e8",
+			"name": "PUT /notes/{id} - zamjena",
+			"url": "http://192.168.56.101:5000/api/notes/5",
+			"time": 23,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Naslov i sadržaj su promijenjeni": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Naslov i sadržaj su promijenjeni": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Naslov i sadržaj su promijenjeni": true
+				}
+			]
+		},
+		{
+			"id": "00338a8c-f519-4e64-968a-3a022c1f5d7b",
+			"name": "PATCH /notes/{id} - djelomična izmjena",
+			"url": "http://192.168.56.101:5000/api/notes/5",
+			"time": 20,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Naslov promijenjen, sadržaj ostao": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Naslov promijenjen, sadržaj ostao": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				20
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Naslov promijenjen, sadržaj ostao": true
+				}
+			]
+		},
+		{
+			"id": "aee6378c-a882-4904-b84b-8ff040f9e30d",
+			"name": "DELETE /notes/{id} - brisanje",
+			"url": "http://192.168.56.101:5000/api/notes/5",
+			"time": 21,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Status je 200": true
+				}
+			]
+		},
+		{
+			"id": "b347547a-7039-4f98-ac50-84013309dfa6",
+			"name": "GET /notes/{id} - nakon brisanja (404)",
+			"url": "http://192.168.56.101:5000/api/notes/5",
+			"time": 7,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status je 404": true,
+				"Poruka greške: Bilješka nije pronađena.": true
+			},
+			"testPassFailCounts": {
+				"Status je 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Poruka greške: Bilješka nije pronađena.": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status je 404": true,
+					"Poruka greške: Bilješka nije pronađena.": true
+				}
+			]
+		},
+		{
+			"id": "bfa6d741-0241-473e-b85d-55c9544d5a3c",
+			"name": "GET /admin/users - popis korisnika (admin)",
+			"url": "http://192.168.56.101:5000/api/admin/users",
+			"time": 10,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Popis nije prazan": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Popis nije prazan": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Popis nije prazan": true
+				}
+			]
+		},
+		{
+			"id": "93e77a26-2104-42c0-8b26-f9e2c44c6202",
+			"name": "GET /admin/users/{id} - jedan korisnik (admin)",
+			"url": "http://192.168.56.101:5000/api/admin/users/1",
+			"time": 5,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Vraćen je user1": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Vraćen je user1": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Vraćen je user1": true
+				}
+			]
+		},
+		{
+			"id": "9803ce8e-2f70-4c3a-bc18-61bce42006e2",
+			"name": "DELETE /admin/users/{id} - nepostojeći korisnik (admin)",
+			"url": "http://192.168.56.101:5000/api/admin/users/999999",
+			"time": 6,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status je 404": true,
+				"Poruka greške: Korisnik nije pronađen.": true
+			},
+			"testPassFailCounts": {
+				"Status je 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Poruka greške: Korisnik nije pronađen.": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je 404": true,
+					"Poruka greške: Korisnik nije pronađen.": true
+				}
+			]
+		},
+		{
+			"id": "5e7254a9-4107-42f5-99a3-5674ede18cad",
+			"name": "Bez tokena -> 401",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 5,
+			"responseCode": {
+				"code": 401,
+				"name": "UNAUTHORIZED"
+			},
+			"tests": {
+				"Status je 401": true,
+				"Poruka greške: Potrebna je prijava.": true
+			},
+			"testPassFailCounts": {
+				"Status je 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Poruka greške: Potrebna je prijava.": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 401": true,
+					"Poruka greške: Potrebna je prijava.": true
+				}
+			]
+		},
+		{
+			"id": "fe8b94e7-b0e1-4974-aa9a-98621a97d0e7",
+			"name": "Izmišljen token -> 401",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 5,
+			"responseCode": {
+				"code": 401,
+				"name": "UNAUTHORIZED"
+			},
+			"tests": {
+				"Status je 401": true
+			},
+			"testPassFailCounts": {
+				"Status je 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 401": true
+				}
+			]
+		},
+		{
+			"id": "7cfaed8b-d7f4-4523-916c-f1c76a23c8e7",
+			"name": "Krivotvoren JWT (alg: none) -> 401",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 5,
+			"responseCode": {
+				"code": 401,
+				"name": "UNAUTHORIZED"
+			},
+			"tests": {
+				"Status je 401": true
+			},
+			"testPassFailCounts": {
+				"Status je 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 401": true
+				}
+			]
+		},
+		{
+			"id": "df775fbe-dbd0-405b-84f2-63f11e27ea1c",
+			"name": "Izmijenjen sadržaj tokena -> 401",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 5,
+			"responseCode": {
+				"code": 401,
+				"name": "UNAUTHORIZED"
+			},
+			"tests": {
+				"Status je 401": true
+			},
+			"testPassFailCounts": {
+				"Status je 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 401": true
+				}
+			]
+		},
+		{
+			"id": "ec45d57f-8019-4408-96c3-41a376b72e8c",
+			"name": "Kriva lozinka -> 401",
+			"url": "http://192.168.56.101:5000/api/login",
+			"time": 73,
+			"responseCode": {
+				"code": 401,
+				"name": "UNAUTHORIZED"
+			},
+			"tests": {
+				"Status je 401": true,
+				"Poruka greške: Pogrešno korisničko ime ili lozinka.": true
+			},
+			"testPassFailCounts": {
+				"Status je 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Poruka greške: Pogrešno korisničko ime ili lozinka.": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				73
+			],
+			"allTests": [
+				{
+					"Status je 401": true,
+					"Poruka greške: Pogrešno korisničko ime ili lozinka.": true
+				}
+			]
+		},
+		{
+			"id": "6ad1180b-722a-4165-a3cb-60cca34a1704",
+			"name": "Nepostojeći korisnik -> ista poruka kao kriva lozinka",
+			"url": "http://192.168.56.101:5000/api/login",
+			"time": 6,
+			"responseCode": {
+				"code": 401,
+				"name": "UNAUTHORIZED"
+			},
+			"tests": {
+				"Status je 401": true,
+				"Poruka greške: Pogrešno korisničko ime ili lozinka.": true
+			},
+			"testPassFailCounts": {
+				"Status je 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Poruka greške: Pogrešno korisničko ime ili lozinka.": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je 401": true,
+					"Poruka greške: Pogrešno korisničko ime ili lozinka.": true
+				}
+			]
+		},
+		{
+			"id": "0b6d038f-50c4-49e1-bf2a-d4b39ec9300e",
+			"name": "SQL injection u prijavi -> odbijeno",
+			"url": "http://192.168.56.101:5000/api/login",
+			"time": 7,
+			"responseCode": {
+				"code": 401,
+				"name": "UNAUTHORIZED"
+			},
+			"tests": {
+				"Status je jedan od [400, 401]": true
+			},
+			"testPassFailCounts": {
+				"Status je jedan od [400, 401]": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status je jedan od [400, 401]": true
+				}
+			]
+		},
+		{
+			"id": "500b8b88-5ecf-4c1a-ba1a-f577f312e821",
+			"name": "Priprema: user1 napravi tajnu bilješku",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 15,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {
+				"Status je 201": true
+			},
+			"testPassFailCounts": {
+				"Status je 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Status je 201": true
+				}
+			]
+		},
+		{
+			"id": "6487cbe2-82b4-4c1a-bc9d-e6ea3d10a3eb",
+			"name": "user2 čita bilješku user1 -> 404",
+			"url": "http://192.168.56.101:5000/api/notes/6",
+			"time": 5,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status je jedan od [403, 404]": true
+			},
+			"testPassFailCounts": {
+				"Status je jedan od [403, 404]": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je jedan od [403, 404]": true
+				}
+			]
+		},
+		{
+			"id": "41bf9762-2b79-47b2-a718-255cf7ff7c31",
+			"name": "user2 mijenja bilješku user1 (PUT) -> 404",
+			"url": "http://192.168.56.101:5000/api/notes/6",
+			"time": 7,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status je jedan od [403, 404]": true
+			},
+			"testPassFailCounts": {
+				"Status je jedan od [403, 404]": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status je jedan od [403, 404]": true
+				}
+			]
+		},
+		{
+			"id": "f3209d8e-37f6-4537-9e18-ab8057ba3171",
+			"name": "user2 mijenja bilješku user1 (PATCH) -> 404",
+			"url": "http://192.168.56.101:5000/api/notes/6",
+			"time": 6,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status je jedan od [403, 404]": true
+			},
+			"testPassFailCounts": {
+				"Status je jedan od [403, 404]": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je jedan od [403, 404]": true
+				}
+			]
+		},
+		{
+			"id": "3b6f7dae-ed23-44c9-bb0d-6367118dbe61",
+			"name": "user2 briše bilješku user1 -> 404",
+			"url": "http://192.168.56.101:5000/api/notes/6",
+			"time": 6,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status je jedan od [403, 404]": true
+			},
+			"testPassFailCounts": {
+				"Status je jedan od [403, 404]": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je jedan od [403, 404]": true
+				}
+			]
+		},
+		{
+			"id": "7cae8c85-a191-48e1-a4b7-6a79ee1f16cc",
+			"name": "user2 ne vidi bilješku user1 u svom popisu",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 5,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Tuđa bilješka nije u popisu": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tuđa bilješka nije u popisu": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Tuđa bilješka nije u popisu": true
+				}
+			]
+		},
+		{
+			"id": "90e8a6cd-09e2-4689-925d-6e696db51a8c",
+			"name": "admin čita bilješku user1 -> 404",
+			"url": "http://192.168.56.101:5000/api/notes/6",
+			"time": 5,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status je jedan od [403, 404]": true
+			},
+			"testPassFailCounts": {
+				"Status je jedan od [403, 404]": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je jedan od [403, 404]": true
+				}
+			]
+		},
+		{
+			"id": "c6ea675c-eaa5-472c-89a5-5e51eaad9e8a",
+			"name": "admin mijenja bilješku user1 -> 404",
+			"url": "http://192.168.56.101:5000/api/notes/6",
+			"time": 6,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status je jedan od [403, 404]": true
+			},
+			"testPassFailCounts": {
+				"Status je jedan od [403, 404]": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je jedan od [403, 404]": true
+				}
+			]
+		},
+		{
+			"id": "d2d1db3a-60c1-4cbe-ab91-e93e29f9d48b",
+			"name": "admin briše bilješku user1 -> 404",
+			"url": "http://192.168.56.101:5000/api/notes/6",
+			"time": 8,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status je jedan od [403, 404]": true
+			},
+			"testPassFailCounts": {
+				"Status je jedan od [403, 404]": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status je jedan od [403, 404]": true
+				}
+			]
+		},
+		{
+			"id": "afc60050-5727-4c63-98fa-90311fcbc790",
+			"name": "Provjera: bilješka user1 je netaknuta",
+			"url": "http://192.168.56.101:5000/api/notes/6",
+			"time": 5,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Bilješka user1 nije promijenjena": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Bilješka user1 nije promijenjena": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Bilješka user1 nije promijenjena": true
+				}
+			]
+		},
+		{
+			"id": "3c2f20d0-bcae-4ebb-8a24-f25bcdef21c6",
+			"name": "user1 (user) -> popis korisnika -> 403",
+			"url": "http://192.168.56.101:5000/api/admin/users",
+			"time": 6,
+			"responseCode": {
+				"code": 403,
+				"name": "FORBIDDEN"
+			},
+			"tests": {
+				"Status je 403": true,
+				"Poruka greške: Potrebne su administratorske ovlasti.": true
+			},
+			"testPassFailCounts": {
+				"Status je 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Poruka greške: Potrebne su administratorske ovlasti.": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je 403": true,
+					"Poruka greške: Potrebne su administratorske ovlasti.": true
+				}
+			]
+		},
+		{
+			"id": "b14d00e0-0ef2-48ea-98e3-65e2b51027e8",
+			"name": "user2 (vip_user) -> popis korisnika -> 403",
+			"url": "http://192.168.56.101:5000/api/admin/users",
+			"time": 5,
+			"responseCode": {
+				"code": 403,
+				"name": "FORBIDDEN"
+			},
+			"tests": {
+				"Status je 403": true
+			},
+			"testPassFailCounts": {
+				"Status je 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 403": true
+				}
+			]
+		},
+		{
+			"id": "448257e9-3baf-477d-91d1-b86d07f6c655",
+			"name": "user1 -> podaci drugog korisnika -> 403",
+			"url": "http://192.168.56.101:5000/api/admin/users/3",
+			"time": 6,
+			"responseCode": {
+				"code": 403,
+				"name": "FORBIDDEN"
+			},
+			"tests": {
+				"Status je 403": true
+			},
+			"testPassFailCounts": {
+				"Status je 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je 403": true
+				}
+			]
+		},
+		{
+			"id": "07520d45-4834-43a8-a30b-3db9eb35b2a2",
+			"name": "user1 -> brisanje korisnika -> 403",
+			"url": "http://192.168.56.101:5000/api/admin/users/999999",
+			"time": 6,
+			"responseCode": {
+				"code": 403,
+				"name": "FORBIDDEN"
+			},
+			"tests": {
+				"Status je 403": true
+			},
+			"testPassFailCounts": {
+				"Status je 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je 403": true
+				}
+			]
+		},
+		{
+			"id": "87efc9b6-89fd-463d-bbb1-3746221583f6",
+			"name": "admin briše vlastiti račun -> 400",
+			"url": "http://192.168.56.101:5000/api/admin/users/3",
+			"time": 7,
+			"responseCode": {
+				"code": 400,
+				"name": "BAD REQUEST"
+			},
+			"tests": {
+				"Status je 400": true,
+				"Poruka greške: Ne možeš obrisati vlastiti račun.": true
+			},
+			"testPassFailCounts": {
+				"Status je 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Poruka greške: Ne možeš obrisati vlastiti račun.": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status je 400": true,
+					"Poruka greške: Ne možeš obrisati vlastiti račun.": true
+				}
+			]
+		},
+		{
+			"id": "25229cb9-964a-4f12-b35d-ee9a7b9fc21d",
+			"name": "Čišćenje: user1 briše tajnu bilješku",
+			"url": "http://192.168.56.101:5000/api/notes/6",
+			"time": 15,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Status je 200": true
+				}
+			]
+		},
+		{
+			"id": "cb6c259f-b0b3-463a-b6ad-eac8adb78493",
+			"name": "Mass assignment: user_id u tijelu -> 400",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 9,
+			"responseCode": {
+				"code": 400,
+				"name": "BAD REQUEST"
+			},
+			"tests": {
+				"Status je 400": true
+			},
+			"testPassFailCounts": {
+				"Status je 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Status je 400": true
+				}
+			]
+		},
+		{
+			"id": "6362ac64-ad8b-40d7-a526-9101bba97137",
+			"name": "Mass assignment: id u tijelu -> 400",
+			"url": "http://192.168.56.101:5000/api/notes/1",
+			"time": 6,
+			"responseCode": {
+				"code": 400,
+				"name": "BAD REQUEST"
+			},
+			"tests": {
+				"Status je 400": true
+			},
+			"testPassFailCounts": {
+				"Status je 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je 400": true
+				}
+			]
+		},
+		{
+			"id": "9fb228d1-ccf0-4ab3-9329-90aacd4eeee3",
+			"name": "Prazan naslov -> 400",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 6,
+			"responseCode": {
+				"code": 400,
+				"name": "BAD REQUEST"
+			},
+			"tests": {
+				"Status je 400": true
+			},
+			"testPassFailCounts": {
+				"Status je 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je 400": true
+				}
+			]
+		},
+		{
+			"id": "71f2bf82-058c-4457-9205-e8b631eaffec",
+			"name": "Krivi tipovi podataka -> 400",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 6,
+			"responseCode": {
+				"code": 400,
+				"name": "BAD REQUEST"
+			},
+			"tests": {
+				"Status je 400": true
+			},
+			"testPassFailCounts": {
+				"Status je 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je 400": true
+				}
+			]
+		},
+		{
+			"id": "88169274-1c7b-463c-a875-10799ab61829",
+			"name": "Nije JSON -> 400",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 5,
+			"responseCode": {
+				"code": 400,
+				"name": "BAD REQUEST"
+			},
+			"tests": {
+				"Status je 400": true
+			},
+			"testPassFailCounts": {
+				"Status je 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 400": true
+				}
+			]
+		},
+		{
+			"id": "10cee9c7-aac0-4709-b553-47923fea86bb",
+			"name": "Prazan JSON -> 400",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 6,
+			"responseCode": {
+				"code": 400,
+				"name": "BAD REQUEST"
+			},
+			"tests": {
+				"Status je 400": true
+			},
+			"testPassFailCounts": {
+				"Status je 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je 400": true
+				}
+			]
+		},
+		{
+			"id": "ebfa3af7-4c70-4876-8de5-afdd1d4ce745",
+			"name": "Prevelik zahtjev (100 KB) -> 413",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 20,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {
+				"Status je 413": false
+			},
+			"testPassFailCounts": {
+				"Status je 413": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				20
+			],
+			"allTests": [
+				{
+					"Status je 413": false
+				}
+			]
+		},
+		{
+			"id": "e0ae57ad-dc84-4e64-b24e-db8be8c3b15b",
+			"name": "ID nije broj -> 404",
+			"url": "http://192.168.56.101:5000/api/notes/abc",
+			"time": 5,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status je 404": true
+			},
+			"testPassFailCounts": {
+				"Status je 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 404": true
+				}
+			]
+		},
+		{
+			"id": "1bc8b8a8-04cd-47a4-a928-172a009c0b2c",
+			"name": "SQL injection u naslovu -> spremljeno kao običan tekst",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 15,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {
+				"Status je 201": true,
+				"Naslov je spremljen doslovno": true
+			},
+			"testPassFailCounts": {
+				"Status je 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Naslov je spremljen doslovno": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Status je 201": true,
+					"Naslov je spremljen doslovno": true
+				}
+			]
+		},
+		{
+			"id": "4ae0ad3c-7ba9-4f3b-80ed-98966bc57b2f",
+			"name": "Provjera: tablica notes i dalje postoji",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 8,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status je 200": true
+				}
+			]
+		},
+		{
+			"id": "7b96cdde-5c74-4914-ac2d-5602fd2ffdda",
+			"name": "Čišćenje: brisanje SQLi bilješke",
+			"url": "http://192.168.56.101:5000/api/notes/8",
+			"time": 13,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Status je 200": true
+				}
+			]
+		},
+		{
+			"id": "d639ecd0-b237-4b9f-a81e-299994aaec34",
+			"name": "Popis korisnika ne sadrži hash lozinke",
+			"url": "http://192.168.56.101:5000/api/admin/users",
+			"time": 5,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Nema password / password_hash polja": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Nema password / password_hash polja": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Nema password / password_hash polja": true
+				}
+			]
+		},
+		{
+			"id": "1bbd67b5-1959-4f0b-a664-282ceb9de164",
+			"name": "Jedan korisnik ne sadrži hash lozinke",
+			"url": "http://192.168.56.101:5000/api/admin/users/1",
+			"time": 5,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"Nema password / password_hash polja": true
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Nema password / password_hash polja": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"Nema password / password_hash polja": true
+				}
+			]
+		},
+		{
+			"id": "6da2df37-6a37-43d7-b911-f019f46b8c31",
+			"name": "Nepostojeća adresa ne otkriva detalje greške",
+			"url": "http://192.168.56.101:5000/api/ne-postoji",
+			"time": 6,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status je 404": true,
+				"Nema Tracebacka ni detalja servera": true
+			},
+			"testPassFailCounts": {
+				"Status je 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Nema Tracebacka ni detalja servera": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status je 404": true,
+					"Nema Tracebacka ni detalja servera": true
+				}
+			]
+		},
+		{
+			"id": "8fcd0d14-6d97-43e5-8091-ef7827303b5e",
+			"name": "30 krivih prijava zaredom -> treba biti blokirano (429)",
+			"url": "http://192.168.56.101:5000/api/login",
+			"time": 71,
+			"responseCode": {
+				"code": 401,
+				"name": "UNAUTHORIZED"
+			},
+			"tests": {
+				"Brute force je ograničen (bar jedan odgovor 429)": false
+			},
+			"testPassFailCounts": {
+				"Brute force je ograničen (bar jedan odgovor 429)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				71
+			],
+			"allTests": [
+				{
+					"Brute force je ograničen (bar jedan odgovor 429)": false
+				}
+			]
+		},
+		{
+			"id": "ec0ef9b7-90f0-4add-bc7e-68ed26d497be",
+			"name": "Sigurnosna zaglavlja na odgovoru",
+			"url": "http://192.168.56.101:5000/api/notes",
+			"time": 7,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status je 200": true,
+				"X-Content-Type-Options: nosniff": false,
+				"Zaštita od clickjackinga (X-Frame-Options ili CSP)": false,
+				"Server ne otkriva verziju (Werkzeug/Python)": false,
+				"Odgovor se ne sprema u cache (Cache-Control: no-store)": false
+			},
+			"testPassFailCounts": {
+				"Status je 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"X-Content-Type-Options: nosniff": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Zaštita od clickjackinga (X-Frame-Options ili CSP)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Server ne otkriva verziju (Werkzeug/Python)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Odgovor se ne sprema u cache (Cache-Control: no-store)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status je 200": true,
+					"X-Content-Type-Options: nosniff": false,
+					"Zaštita od clickjackinga (X-Frame-Options ili CSP)": false,
+					"Server ne otkriva verziju (Werkzeug/Python)": false,
+					"Odgovor se ne sprema u cache (Cache-Control: no-store)": false
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 759,
+	"collection": {
+		"requests": [
+			{
+				"id": "c18e8aaa-3422-4029-9d3d-e8231f1c6a40",
+				"method": "POST"
+			},
+			{
+				"id": "b64c31da-e438-466f-a9a6-32921cbd2a32",
+				"method": "POST"
+			},
+			{
+				"id": "17a913b8-5cae-4517-9bdd-1765d6922528",
+				"method": "POST"
+			},
+			{
+				"id": "81fc6c1e-7f0a-4fbc-9bae-bd5f1b03fb29",
+				"method": "GET"
+			},
+			{
+				"id": "05a8d829-c371-4db5-8a6c-87e1d2cfa393",
+				"method": "POST"
+			},
+			{
+				"id": "04967a2c-3800-4b7b-afc5-bbf003fcdc1b",
+				"method": "GET"
+			},
+			{
+				"id": "3f1f3855-466e-48fa-8999-a6dfadc46b98",
+				"method": "GET"
+			},
+			{
+				"id": "6ce65d96-760a-4611-8eeb-0b4e38cbb0e8",
+				"method": "PUT"
+			},
+			{
+				"id": "00338a8c-f519-4e64-968a-3a022c1f5d7b",
+				"method": "PATCH"
+			},
+			{
+				"id": "aee6378c-a882-4904-b84b-8ff040f9e30d",
+				"method": "DELETE"
+			},
+			{
+				"id": "b347547a-7039-4f98-ac50-84013309dfa6",
+				"method": "GET"
+			},
+			{
+				"id": "bfa6d741-0241-473e-b85d-55c9544d5a3c",
+				"method": "GET"
+			},
+			{
+				"id": "93e77a26-2104-42c0-8b26-f9e2c44c6202",
+				"method": "GET"
+			},
+			{
+				"id": "9803ce8e-2f70-4c3a-bc18-61bce42006e2",
+				"method": "DELETE"
+			},
+			{
+				"id": "5e7254a9-4107-42f5-99a3-5674ede18cad",
+				"method": "GET"
+			},
+			{
+				"id": "fe8b94e7-b0e1-4974-aa9a-98621a97d0e7",
+				"method": "GET"
+			},
+			{
+				"id": "7cfaed8b-d7f4-4523-916c-f1c76a23c8e7",
+				"method": "GET"
+			},
+			{
+				"id": "df775fbe-dbd0-405b-84f2-63f11e27ea1c",
+				"method": "GET"
+			},
+			{
+				"id": "ec45d57f-8019-4408-96c3-41a376b72e8c",
+				"method": "POST"
+			},
+			{
+				"id": "6ad1180b-722a-4165-a3cb-60cca34a1704",
+				"method": "POST"
+			},
+			{
+				"id": "0b6d038f-50c4-49e1-bf2a-d4b39ec9300e",
+				"method": "POST"
+			},
+			{
+				"id": "500b8b88-5ecf-4c1a-ba1a-f577f312e821",
+				"method": "POST"
+			},
+			{
+				"id": "6487cbe2-82b4-4c1a-bc9d-e6ea3d10a3eb",
+				"method": "GET"
+			},
+			{
+				"id": "41bf9762-2b79-47b2-a718-255cf7ff7c31",
+				"method": "PUT"
+			},
+			{
+				"id": "f3209d8e-37f6-4537-9e18-ab8057ba3171",
+				"method": "PATCH"
+			},
+			{
+				"id": "3b6f7dae-ed23-44c9-bb0d-6367118dbe61",
+				"method": "DELETE"
+			},
+			{
+				"id": "7cae8c85-a191-48e1-a4b7-6a79ee1f16cc",
+				"method": "GET"
+			},
+			{
+				"id": "90e8a6cd-09e2-4689-925d-6e696db51a8c",
+				"method": "GET"
+			},
+			{
+				"id": "c6ea675c-eaa5-472c-89a5-5e51eaad9e8a",
+				"method": "PUT"
+			},
+			{
+				"id": "d2d1db3a-60c1-4cbe-ab91-e93e29f9d48b",
+				"method": "DELETE"
+			},
+			{
+				"id": "afc60050-5727-4c63-98fa-90311fcbc790",
+				"method": "GET"
+			},
+			{
+				"id": "3c2f20d0-bcae-4ebb-8a24-f25bcdef21c6",
+				"method": "GET"
+			},
+			{
+				"id": "b14d00e0-0ef2-48ea-98e3-65e2b51027e8",
+				"method": "GET"
+			},
+			{
+				"id": "448257e9-3baf-477d-91d1-b86d07f6c655",
+				"method": "GET"
+			},
+			{
+				"id": "07520d45-4834-43a8-a30b-3db9eb35b2a2",
+				"method": "DELETE"
+			},
+			{
+				"id": "87efc9b6-89fd-463d-bbb1-3746221583f6",
+				"method": "DELETE"
+			},
+			{
+				"id": "25229cb9-964a-4f12-b35d-ee9a7b9fc21d",
+				"method": "DELETE"
+			},
+			{
+				"id": "cb6c259f-b0b3-463a-b6ad-eac8adb78493",
+				"method": "POST"
+			},
+			{
+				"id": "6362ac64-ad8b-40d7-a526-9101bba97137",
+				"method": "PATCH"
+			},
+			{
+				"id": "9fb228d1-ccf0-4ab3-9329-90aacd4eeee3",
+				"method": "POST"
+			},
+			{
+				"id": "71f2bf82-058c-4457-9205-e8b631eaffec",
+				"method": "POST"
+			},
+			{
+				"id": "88169274-1c7b-463c-a875-10799ab61829",
+				"method": "POST"
+			},
+			{
+				"id": "10cee9c7-aac0-4709-b553-47923fea86bb",
+				"method": "POST"
+			},
+			{
+				"id": "ebfa3af7-4c70-4876-8de5-afdd1d4ce745",
+				"method": "POST"
+			},
+			{
+				"id": "e0ae57ad-dc84-4e64-b24e-db8be8c3b15b",
+				"method": "GET"
+			},
+			{
+				"id": "1bc8b8a8-04cd-47a4-a928-172a009c0b2c",
+				"method": "POST"
+			},
+			{
+				"id": "4ae0ad3c-7ba9-4f3b-80ed-98966bc57b2f",
+				"method": "GET"
+			},
+			{
+				"id": "7b96cdde-5c74-4914-ac2d-5602fd2ffdda",
+				"method": "DELETE"
+			},
+			{
+				"id": "d639ecd0-b237-4b9f-a81e-299994aaec34",
+				"method": "GET"
+			},
+			{
+				"id": "1bbd67b5-1959-4f0b-a664-282ceb9de164",
+				"method": "GET"
+			},
+			{
+				"id": "6da2df37-6a37-43d7-b911-f019f46b8c31",
+				"method": "GET"
+			},
+			{
+				"id": "8fcd0d14-6d97-43e5-8091-ef7827303b5e",
+				"method": "POST"
+			},
+			{
+				"id": "ec0ef9b7-90f0-4add-bc7e-68ed26d497be",
+				"method": "GET"
+			}
+		]
+	}
+}
