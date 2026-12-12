@@ -6,7 +6,6 @@ from datetime import datetime
 import os
 from pathlib import Path
 import secrets
-import subprocess
 import sys
 from tempfile import NamedTemporaryFile
 import unittest
@@ -14,9 +13,8 @@ from unittest.mock import patch
 from urllib.parse import urlsplit
 
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "backend"))
-REPORTS = ROOT / "docs" / "sigurnosni_izvjestaji"
+from lab import ROOT, REPORTS, revision
+
 ROLES = {"ana": "user", "ivo": "user", "lea": "vip_user", "tin": "admin"}
 USERS = {name: i for i, name in enumerate(ROLES, start=1)}
 NOTES = {name: 100 + uid for name, uid in USERS.items()}
@@ -149,15 +147,6 @@ class OwnershipTest(unittest.TestCase):
             expected = before[own_id] | PAYLOAD[self.method]
             expected["updated_at"] = after[own_id]["updated_at"]
             self.assertEqual(after, before | {own_id: expected})
-
-
-def revision():
-    try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
-        ).strip()
-    except (OSError, subprocess.CalledProcessError):
-        return "nepoznat"
 
 
 def main():
