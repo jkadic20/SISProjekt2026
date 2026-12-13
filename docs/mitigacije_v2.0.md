@@ -92,9 +92,9 @@ Pokretanje Python testova iz korijena projekta:
 
 Obje naredbe koriste zajedničku funkciju za izvještavanje iz `tests/security/lab.py`. Dodatni testovi generiraju zaseban Markdown izvještaj `ADDITIONAL_MITIGATIONS_<vrijeme>.md` u direktoriju `docs/python_testiranje/rezultati/`, s HTTP statusima, ishodima provjera, Git revizijom i verzijama relevantnih biblioteka. Ne ulaze u zbirni izvještaj izvornih 107 provjera. Za lokalne Python testove nije potrebno pokretati backend ni frontend.
 
-Izvorne provjere API2-09 i API4-05 imaju status NOT TESTED; dodatni testovi zasebno provjeravaju opoziv i kvotu, ali ne i straničenje. Procjenu primjenjivosti API7 i API10 potrebno je ponoviti zbog promjena sažetaka pregledanog backenda (`REVIEWED_BACKEND`). Rezultati drugog kruga evidentiraju se zasebno od prvog kruga.
+Izvorne provjere API2-09 i API4-05 imaju status NOT TESTED. Dodatni testovi zasebno provjeravaju opoziv i kvotu. Straničenje nije obuhvaćeno. Ponovljena ručna procjena primjenjivosti API7 i API10 dokumentirana je u [analizi drugog kruga](python_testiranje/analiza_rezultata.md#rezultati-drugog-kruga).
 
-**Status verifikacije:** sintaksa Python datoteka provjerena je AST analizom. Izvršavanje dvaju dodatnih testova zahtijeva instalirane Flask ovisnosti. Konačni rezultati drugog kruga Python, Postman i ZAP testiranja te ručne provjere Streamlita još nisu dostupni.
+**Drugi krug, 13. prosinca 2026.** Na Ubuntu VM-u [izvorni Python skup](python_testiranje/rezultati/linux_20261213_192253_945323/SAZETAK.md) zabilježio je 98 PASS, 0 FAIL, 0 ERROR i 9 NOT TESTED. [Obje dodatne provjere](python_testiranje/rezultati/linux_20261213_192253_945323/ADDITIONAL_MITIGATIONS_20261213_192307_735853_+0000.md) završile su s PASS. Dostupni su i izvještaji [Postmana](postman_testiranje/Postman_report_krug2.json) i [ZAP-a](zap_testiranje/ZAP_report_krug2.html). Ručna provjera prikaza u Streamlitu nije dokumentirana.
 
 ## 4. Pokretanje aplikacije
 

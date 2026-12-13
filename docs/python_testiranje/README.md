@@ -15,6 +15,7 @@ Potrebno je projektno virtualno okruženje s instaliranim [ovisnostima](../../re
 ```bash
 source .venv/bin/activate
 python -B tests/security/run_all.py
+python -B tests/hardening/test_additional_mitigations.py
 ```
 
 **Windows PowerShell:**
@@ -57,6 +58,10 @@ API7 i API10 ne izvode HTTP testove: [lab.py](../../tests/security/lab.py) uspor
 Izlazni kod: `0` bez FAIL/ERROR (provjeriti NOT TESTED), `1` najmanje jedan FAIL, `2` pogreška izvođenja ili izvještavanja. FAIL ne prekida ostale kategorije.
 
 - [Izvorni Ubuntu rezultati – prvi krug](rezultati/linux_20261212_172009_274553/SAZETAK.md)
-- [Analiza rezultata i ograničenja](analiza_rezultata.md)
+- [Izvorni Ubuntu rezultati – drugi krug, API1–API10](rezultati/linux_20261213_192253_945323/SAZETAK.md)
+- [Dodatne provjere D-01 i D-02 na Ubuntuu – drugi krug](rezultati/linux_20261213_192253_945323/ADDITIONAL_MITIGATIONS_20261213_192307_735853_+0000.md)
+- [Usporedba rezultata i zaključak](analiza_rezultata.md#rezultati-drugog-kruga)
 
-Za prijenos u izolirani VM prenijeti cijeli aktualni `tests/security/` (uključujući `lab.py`) i odgovarajuću verziju aplikacije. Sačuvati cijelu mapu rezultata svakog relevantnog kruga.
+Dodatne provjere D-01 i D-02 imaju zaseban izvještaj i nisu uključene u 107 stavki zbirnog izvještaja. U drugom krugu za dodatne je provjere varijabla `SISNOTES_RUN_ID` postavljena na naziv mape koju je stvorio `run_all.py` kako bi svi izvještaji bili na istom mjestu.
+
+U izolirani VM prenijeti aktualne mape `tests/security/` i `tests/hardening/` zajedno s odgovarajućom verzijom aplikacije, datotekama `README.md` i `requirements.txt` te potrebnim paketima za offline instalaciju. Sačuvati cijelu mapu rezultata svakog relevantnog kruga.

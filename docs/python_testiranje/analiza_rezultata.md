@@ -1,6 +1,6 @@
 # Analiza rezultata Python testiranja
 
-Prvi krug: 12. prosinca 2026. · [Izvorni izvještaj Ubuntu VM-a](rezultati/linux_20261212_172009_274553/SAZETAK.md) · [Povijesni commit izvještaja](https://github.com/jkadic20/SISProjekt2026/commit/b10f2c18d0d03c75e63286f1fe7ef55e34216ea4)
+[Prvi krug, 12. prosinca 2026.](rezultati/linux_20261212_172009_274553/SAZETAK.md) · [Povijesni commit izvještaja](https://github.com/jkadic20/SISProjekt2026/commit/b10f2c18d0d03c75e63286f1fe7ef55e34216ea4) · [Drugi krug, 13. prosinca 2026.](#rezultati-drugog-kruga) · [Zaključak](#zaključak)
 
 ## Rezultati prvog kruga
 
@@ -27,7 +27,7 @@ Broj prolazaka nije mjera ukupne sigurnosti: 72 scenarija pripadaju samo API1. I
 
 **Preporuka:** provjeriti provedbu ograničenja u aplikaciji i poslužitelju. Razlika u ponašanju verzija Werkzeuga mogući je uzrok, ne potvrđeni zaključak (vidi [dokumentaciju](https://werkzeug.palletsprojects.com/en/stable/wrappers/#werkzeug.wrappers.Request.stream)). Nakon mitigacije ponoviti sva tri granična slučaja, uključujući stanje baze. Vidjeti [OWASP API4](https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/).
 
-## Naknadne provjere i otvorena pitanja
+## Naknadne provjere i otvorena pitanja prvog kruga
 
 Od sedam stavki NOT TESTED dvije su naknadno ručno potvrđene u tadašnjem laboratoriju. Izvorni automatizirani sažetak ostaje neizmijenjen.
 
@@ -55,3 +55,47 @@ Za ponavljanje provjere okruženja koristiti `hostname -I`, `ip route`, `ip -6 r
 ## Napomena o izvještajima
 
 Izvorni Ubuntu izvještaji imaju oznake `API7_SCOPE` i `API10_SCOPE` jer su te kategorije tada dijelile `scope.py`. Aktualne skripte koriste `API7_SSRF` i `API10_UNSAFE_CONSUMPTION`; prethodna dokumentacija navodi da su se nakon razdvajanja na Windowsu podudarale tablice svih deset kategorija. Ova reorganizacija ne mijenja povijesne rezultate ni kriterije testova.
+
+## Rezultati drugog kruga
+
+Dana 13. prosinca 2026. na istom virtualnom stroju SIS-API-LAB (Ubuntu 24.04.5 LTS) ponovljene su provjere za SISNotes 2.0. U oba kruga korišten je Python 3.12.3. U drugom krugu korišteni su Flask 3.1.3, Werkzeug 3.1.9 i PyJWT 2.15.1.
+
+Na VM je prenesena zasebna kopija projekta iz Git paketa. Prije izvođenja potvrđena je revizija `df9ad9c` i čisto radno stablo te kopije. Pet promijenjenih paketa instalirano je bez interneta u zasebnu mapu dostupnu projektnom Pythonu preko `PYTHONPATH`. Provjera `pip check` prošla je bez pogrešaka. Oba skupa koristila su Flaskov testni klijent i privremene SQLite baze.
+
+| Skup provjera | PASS | FAIL | ERROR | NOT TESTED | N/A |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [API1–API10, prvi krug na Ubuntu VM-u](rezultati/linux_20261212_172009_274553/SAZETAK.md) | 97 | 1 | 0 | 7 | 2 |
+| [API1–API10, drugi krug na Ubuntu VM-u](rezultati/linux_20261213_192253_945323/SAZETAK.md) | 98 | 0 | 0 | 9 | 0 |
+| [D-01 i D-02, zasebne provjere na Ubuntu VM-u](rezultati/linux_20261213_192253_945323/ADDITIONAL_MITIGATIONS_20261213_192307_735853_+0000.md) | 2 | 0 | 0 | 0 | 0 |
+
+U oba kruga izvorni skup sadrži 107 stavki, od kojih je izvršeno 98. Dvije dodatne provjere prikazane su zasebno kako bi usporedba obuhvatila iste scenarije.
+
+### Ograničenje veličine zahtjeva
+
+U [ponovljenoj provjeri API4](rezultati/linux_20261213_192253_945323/API4_RESOURCES_20261213_192304_211725_+0000.md) zahtjevi od 65 535 i 65 536 bajtova ponovno su dobili odgovor 201 i svaki je stvorio jednu bilješku. Kod zahtjeva od 65 537 bajtova (API4-03) ishod se promijenio. U prvom krugu aplikacija je vratila 201 i spremila bilješku. U drugom je vratila **413**, a broj zapisa u bazi ostao je **0**.
+
+### Dodatne provjere
+
+- **D-01 – opoziv JWT-a.** Nakon odjave pristup s opozvanim tokenom vratio je 401, a s drugim tokenom istog korisnika 200. Opoziv je ostao zabilježen u bazi i nakon ponovne inicijalizacije sheme.
+- **D-02 – kvota bilješki.** Aplikacija je prihvatila stotu bilješku (201) i odbila sljedeću (409). Broj zapisa ostao je 100. Drugi korisnik mogao je dodati bilješku. Prvi korisnik mogao je urediti i obrisati postojeću bilješku te nakon brisanja dodati novu.
+
+### Zašto je devet stavki označeno kao NOT TESTED
+
+Sedam stavki iz prvog kruga zadržalo je tu oznaku u izvornom skupu. Dvije su dodatne stavke posljedica promjene koda backenda.
+
+| Stavke | Tumačenje rezultata drugog kruga |
+| --- | --- |
+| API2-09, API4-05 | Zasebne provjere D-01 i D-02 potvrđuju opoziv tokena i kvotu. Straničenje ostaje izvan tih provjera. |
+| API2-08, API6-02 | Python skup ne provjerava ograničenje učestalosti prijava ni ponavljanje administrativnih brisanja. |
+| API8-04, API8-05, API9-02 | Automatizirani skup ne provjerava mrežu, ključ pokrenutog servisa ni usklađenost izdanja. Mreža i revizija provjerene su zasebno. Upravljanje ključem pokrenutog servisa ostaje neprovjereno. |
+| API7, API10 | Skripte su otkrile razliku u odnosu na popis datoteka i SHA-256 sažetke u `REVIEWED_BACKEND` pa prethodna ocjena N/A nije automatski prenesena. |
+
+Prije testiranja potvrđen je jedan aktivan Host-only adapter. VM je imao adresu `192.168.56.101`, bez zadane IPv4 ili IPv6 rute. Naredba `ip route get 1.1.1.1` prijavila je nedostupnu mrežu. Revizija testirane kopije na VM-u podudarala se s revizijom na Windowsu. Dostupnost servisa preko mreže nije provjeravana.
+
+Pri ponovnom pregledu revizije `df9ad9c` utvrđeno je da Flask i dalje obrađuje podatke lokalno. Ograničenje prijava koristi memoriju procesa, a opoziv tokena i kvota koriste SQLite. Backend ne dohvaća sadržaj s korisnički zadanih URL-ova i ne koristi odgovore vanjskih API-ja. Ručna procjena za API7 i API10 stoga ostaje **N/A** za taj backend. Automatizirani izvještaj zadržava izvorne oznake **NOT TESTED**.
+
+## Zaključak
+
+U drugom krugu na Ubuntu VM-u prošlo je svih 98 izvršenih provjera iz izvornog skupa. API4-03, jedina provjera koja je pala u prvom krugu, sada prolazi. Aplikacija prihvaća zahtjev na granici od 64 KiB i odbija zahtjev veći za jedan bajt bez upisa u bazu. Obje dodatne provjere potvrdile su očekivano ponašanje nakon odjave i pri dosezanju kvote bilješki.
+
+U [drugom krugu Postmana](../postman_testiranje/Postman_report_krug2.json) prošlo je svih 85 provjera, uključujući odbijanje prevelikog zahtjeva. [ZAP izvještaj drugog kruga](../zap_testiranje/ZAP_report_krug2.html) i dalje bilježi upozorenje na sadržaj u JSON odgovoru te upozorava na korištenje HTTP-a bez TLS-a. Sam povrat sadržaja u JSON-u ne potvrđuje izvršavanje skripte u pregledniku. Za ocjenu prikaza bilješki potrebna je zasebna provjera u Streamlitu.
