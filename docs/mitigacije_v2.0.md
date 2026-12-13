@@ -87,10 +87,8 @@ Oba testa koriste Flask `test_client` i privremene SQLite baze.
 
 Pokretanje Python testova iz korijena projekta:
 
-```bash
-python -B tests/security/run_all.py
-python -B tests/hardening/test_additional_mitigations.py
-```
+`python -B tests/security/run_all.py`
+`python -B tests/hardening/test_additional_mitigations.py`
 
 Obje naredbe koriste zajedničku funkciju za izvještavanje iz `tests/security/lab.py`. Dodatni testovi generiraju zaseban Markdown izvještaj `ADDITIONAL_MITIGATIONS_<vrijeme>.md` u direktoriju `docs/python_testiranje/rezultati/`, s HTTP statusima, ishodima provjera, Git revizijom i verzijama relevantnih biblioteka. Ne ulaze u zbirni izvještaj izvornih 107 provjera. Za lokalne Python testove nije potrebno pokretati backend ni frontend.
 
@@ -102,17 +100,13 @@ Izvorne provjere API2-09 i API4-05 imaju status NOT TESTED; dodatni testovi zase
 
 U aktivnom virtualnom okruženju instalirati ovisnosti i provjeriti kompatibilnost:
 
-```bash
-python -m pip install -r requirements.txt
-python -m pip check
-```
+`python -m pip install -r requirements.txt`
+`python -m pip check`
 
 Pokretanje backenda i frontenda u zasebnim terminalima:
 
-```bash
-python backend/app.py
-python -m streamlit run frontend/index.py
-```
+`python backend/app.py`
+`python -m streamlit run frontend/index.py`
 
 Pri pokretanju backenda inicijalizacija sheme kreira potrebnu tablicu i indekse bez brisanja postojećih podataka. JWT tokeni bez identifikatora `jti` nisu valjani, pa je potrebna ponovna prijava. U izoliranom VM-u instalacijski paketi mogu se pripremiti za offline instalaciju.
 
