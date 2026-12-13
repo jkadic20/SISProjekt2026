@@ -18,13 +18,14 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
-REPORTS = ROOT / "docs" / "sigurnosni_izvjestaji"
+REPORTS_ROOT = ROOT / "docs" / "python_testiranje" / "rezultati"
+REPORTS = REPORTS_ROOT
 run_id = os.getenv("SISNOTES_RUN_ID", "")
 if run_id and run_id.replace("_", "").isalnum():
     REPORTS = REPORTS / run_id
 
 
-# API7 i API10 dijele pregled iz docs/owasp_api_top_10_2023.md.
+# API7 i API10 dijele pregled iz docs/analiza_primjenjivosti_owasp.md.
 # Sažetke ažurirati tek nakon ponovnog ručnog pregleda obiju kategorija.
 REVIEWED_BACKEND = {
     "app.py": "2ef38bbeeb8bacaf0d858d973e77a5a4eb0b48cd35c56526225e82bcf8a8ad8a",

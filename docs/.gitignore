@@ -1,5 +1,5 @@
 # Lokalna pokretanja cijelog skupa na Windowsu
-/sigurnosni_izvjestaji/win32_*/
+/python_testiranje/rezultati/win32_*/
 
 # Privremene arhive za prijenos između Windowsa i VM-a
 /prijenos_*/sis.zip

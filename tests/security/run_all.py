@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from lab import ROOT, revision, versions
+from lab import REPORTS_ROOT, revision, versions
 
 
 SCRIPTS = [
@@ -38,7 +38,7 @@ def report_counts(report):
 def main():
     start = datetime.now().astimezone()
     run_id = f"{sys.platform}_{start:%Y%m%d_%H%M%S_%f}"
-    folder = ROOT / "docs" / "sigurnosni_izvjestaji" / run_id
+    folder = REPORTS_ROOT / run_id
     folder.mkdir(parents=True)
     lines = [
         "# SISNotes – OWASP API Security Top 10 (2023)", "",

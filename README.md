@@ -57,13 +57,6 @@ user1, User1Test123!, user
 user2, User2Test123!, vip_user
 admin, AdminTest123!, admin
 
-# Pokretanje regresijskih testova
-Aktiviraj virtualno okruženje prema gornjim uputama i pokreni naredbu iz korijena projekta.
-
-`
-python tests/run_regression.py
-`
-
 # API
 Metoda | endpoint | JSON body
 
@@ -93,3 +86,17 @@ pokretanje backenda poništava prethodne tokene.
 *Ne objavljuj tajni ključ na GitHubu.
 Za pristup Flasku iz izolirane VM mreže postavi `FLASK_HOST=0.0.0.0`.
 Ako je frontend na drugom računalu, prilagodi `API_BASE_URL` u njegovu `.env`.
+
+## Sigurnosno testiranje
+
+Za pokretanje Python sigurnosnih testova aktiviraj virtualno okruženje i iz korijena projekta pokreni:
+
+```bash
+python -B tests/security/run_all.py
+```
+
+- [Analiza primjenjivosti OWASP API Top 10](docs/analiza_primjenjivosti_owasp.md)
+- [Python testiranje](docs/python_testiranje/README.md)
+- [Postman testiranje](docs/postman_testiranje/README.md)
+- [ZAP testiranje](docs/zap_testiranje/README.md)
+
