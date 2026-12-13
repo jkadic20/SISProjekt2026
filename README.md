@@ -1,6 +1,9 @@
 # SISProjekt2026
 Hands-On API Security Testing
 
+# Podjela projekta
+Projekt je podijeljen na 2 faze. Prva faza se sastoji od implementacija prve verzije aplikacije i prvotnog testiranje. U drugoj fazi se implementiraju mitigacije detektiranih slabosti/ranjivosti u sklopu nove verzije aplikacije te ponovljeno testiranje i analiza. 
+
 # Postavljanje okruženja
 Potrebno je kreirati venv s naredbom
 
