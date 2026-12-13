@@ -1,20 +1,44 @@
 import os
 import secrets
+from time import time
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request, Blueprint, g
 from werkzeug.security import check_password_hash
 
-from database.database import init_db, get_db, close_db
+from database.database import init_db, get_db, close_db, insert_note_with_quota
 from auth import create_token, login_required, admin_required
+from rate_limit import LoginRateLimiter
 
 load_dotenv()
 app = Flask(__name__)
 app.config["JWT_SECRET"] = os.getenv("JWT_SECRET") or secrets.token_hex(32)
-app.config["MAX_CONTENT_LENGTH"] = 64 * 1024  # Najviše 64 KB po zahtjevu.
+app.config["MAX_CONTENT_LENGTH"] = 64 * 1024  # Najviše 64 KiB po zahtjevu.
+app.config["MAX_NOTES_PER_USER"] = 100
 # Automaski poziv close_db() nakon svakog HTTP zahtjeva.
 app.teardown_appcontext(close_db)
 api = Blueprint("api", __name__, url_prefix="/api")
+login_limiter = LoginRateLimiter()
+
+
+@app.before_request
+def check_request_size():
+    if (request.content_length is not None
+            and request.content_length > app.config["MAX_CONTENT_LENGTH"]):
+        return request_too_large(None)
+
+
+@app.errorhandler(413)
+def request_too_large(error):
+    return jsonify({"error": "Zahtjev prelazi dopuštenu veličinu od 64 KiB."}), 413
+
+
+@app.after_request
+def add_security_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.route("/", methods=["GET"])
@@ -33,16 +57,41 @@ def login():
     if not isinstance(username, str) or not isinstance(password, str):
         return jsonify({"error": "Unesi korisničko ime i lozinku."}), 400
 
-    user = get_db().execute(
-        "SELECT * FROM users WHERE username = ?", (username,)
-    ).fetchone()
-    if user is None or not check_password_hash(user["password_hash"], password):
+    reservation, retry_after = login_limiter.reserve(username, request.remote_addr or "unknown")
+    if reservation is None:
+        return jsonify({"error": "Previše pokušaja prijave. Pokušaj kasnije."}), 429, {
+            "Retry-After": str(retry_after)
+        }
+
+    success = None
+    try:
+        user = get_db().execute(
+            "SELECT * FROM users WHERE username = ?", (username,)
+        ).fetchone()
+        success = user is not None and check_password_hash(user["password_hash"], password)
+    finally:
+        login_limiter.finish(reservation, success)
+
+    if not success:
         return jsonify({"error": "Pogrešno korisničko ime ili lozinka."}), 401
 
     return jsonify({
         "token": create_token(user["id"]),
         "user": {"id": user["id"], "username": user["username"], "role": user["role"]}
     }), 200
+
+
+@api.route("/logout", methods=["POST"])
+@login_required
+def logout():
+    connection = get_db()
+    connection.execute("DELETE FROM revoked_tokens WHERE expires_at <= ?", (int(time()),))
+    connection.execute(
+        "INSERT OR IGNORE INTO revoked_tokens (jti, expires_at) VALUES (?, ?)",
+        (g.token_jti, g.token_exp)
+    )
+    connection.commit()
+    return jsonify({"message": "Odjava je uspješna."}), 200
 
 
 # Pomoćne funkcije za bilješke.
@@ -95,11 +144,15 @@ def create_note():
         return jsonify({"error": "Potreban je ispravan naslov i sadržaj."}), 400
 
     connection = get_db()
-    cursor = connection.execute(
-        "INSERT INTO notes (user_id, title, content) VALUES (?, ?, ?)",
-        (g.user["id"], data["title"], data["content"])
+    # Provjera i upis su jedna SQLite naredba: konkurentni zahtjevi
+    # ne mogu oba zauzeti posljednje slobodno mjesto.
+    cursor = insert_note_with_quota(
+        connection, g.user["id"], data["title"], data["content"],
+        app.config["MAX_NOTES_PER_USER"]
     )
     connection.commit()
+    if cursor.rowcount == 0:
+        return jsonify({"error": "Dosegnut je maksimalan broj bilješki."}), 409
     return jsonify(dict(find_note(cursor.lastrowid))), 201
 
 
@@ -200,6 +253,19 @@ def delete_user(user_id):
 
 app.register_blueprint(api)
 
+def waitress_options():
+    return {
+        "host": os.getenv("FLASK_HOST", "127.0.0.1"),
+        "port": 5000,
+        "ident": "SISNotes",
+        # Waitress 3.0.2 odbija i veličinu jednaku svom pragu (>=).
+        "max_request_body_size": app.config["MAX_CONTENT_LENGTH"] + 1,
+        "threads": 4,
+    }
+
+
 if __name__ == "__main__":
+    from waitress import serve
+
     init_db()
-    app.run(os.getenv("FLASK_HOST", "127.0.0.1"), port=5000)
+    serve(app, **waitress_options())

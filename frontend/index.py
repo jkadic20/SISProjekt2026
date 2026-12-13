@@ -99,7 +99,7 @@ def notes_page():
     if note is None:
         return
 
-    st.write(note["title"])
+    st.text(note["title"])
     st.text(note["content"])
     st.caption(f'Zadnje ažuriranje: {note["updated_at"]}')
 
@@ -167,7 +167,12 @@ else:
     user = st.session_state.user
     st.sidebar.write(f'Prijavljen: **{user["username"]}** ({user["role"]})')
     if st.sidebar.button("Odjava"):
+        result = api_request("POST", "/logout")
         st.session_state.clear()
+        if result is None:
+            st.session_state.message = (
+                "Lokalno si odjavljen, ali opoziv tokena na serveru nije potvrđen."
+            )
         st.rerun()
 
     pages = ["Moje bilješke"]

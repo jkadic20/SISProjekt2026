@@ -38,3 +38,13 @@ def close_db(error=None):
     connection = g.pop("db", None)
     if connection is not None:
         connection.close()
+
+
+def insert_note_with_quota(connection, user_id, title, content, limit):
+    """Atomska provjera kvote i upis; pozivatelj potvrđuje transakciju."""
+    return connection.execute(
+        """INSERT INTO notes (user_id, title, content)
+           SELECT ?, ?, ?
+           WHERE (SELECT COUNT(*) FROM notes WHERE user_id = ?) < ?""",
+        (user_id, title, content, user_id, limit)
+    )

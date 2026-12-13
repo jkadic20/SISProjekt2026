@@ -116,7 +116,7 @@ U Ubuntu terminalu izvršiti:
 
 `python backend/app.py`
 
-Ostaviti terminal pokrenut.
+Ostaviti terminal pokrenut. U verziji 2.0 ova naredba pokreće Waitress WSGI poslužitelj na portu 5000. Prije nadogradnje sačuvati snapshot i instalirati ažurirane ovisnosti iz `requirements.txt` bez ukidanja mrežne izolacije.
 
 ## 9. Pokretanje frontenda
 

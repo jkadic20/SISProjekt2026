@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 from functools import wraps
+from uuid import uuid4
 
 import jwt
 from flask import current_app, g, jsonify, request
@@ -9,6 +10,7 @@ from database.database import get_db
 def create_token(user_id):
     payload = {
         "sub": str(user_id),
+        "jti": uuid4().hex,
         "exp": datetime.now(timezone.utc) + timedelta(hours=1)
     }
     return jwt.encode(payload, current_app.config["JWT_SECRET"], algorithm="HS256")
@@ -25,12 +27,20 @@ def login_required(function):
         try:
             payload = jwt.decode(
                 parts[1], current_app.config["JWT_SECRET"],
-                algorithms=["HS256"], options={"require": ["sub", "exp"]}
+                algorithms=["HS256"], options={"require": ["sub", "exp", "jti"]}
             )
             user_id = int(payload["sub"])
+            expires_at = int(payload["exp"])
         except (jwt.InvalidTokenError, ValueError, TypeError):
             return jsonify({"error": "Neispravan ili istekao token."}), 401
 
+        if get_db().execute(
+            "SELECT 1 FROM revoked_tokens WHERE jti = ?", (payload["jti"],)
+        ).fetchone() is not None:
+            return jsonify({"error": "Neispravan ili istekao token."}), 401
+
+        g.token_jti = payload["jti"]
+        g.token_exp = expires_at
         g.user = get_db().execute(
             "SELECT id, username, role FROM users WHERE id = ?", (user_id,)
         ).fetchone()
