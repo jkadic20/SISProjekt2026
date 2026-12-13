@@ -5,7 +5,7 @@
 - Preuzeti Oracle VirtualBox: https://www.virtualbox.org/wiki/Downloads
 - Odabrati Windows hosts.
 - Instalirati program sa zadanim postavkama.
-- Preuzeti dostavljenu datoteku `SIS-API-LAB.ova`.
+- Preuzeti dostavljenu datoteku `SIS-API-LAB.ova`. (preuzimanje preko google drive poveznice https://drive.google.com/file/d/1fQM5Y8gTvqXke-KmQ1fdKBhtfB9g_vlT/view?usp=drive_link)
 
 ## 2. Uvoz virtualnog stroja
 
